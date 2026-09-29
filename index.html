@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ale Stylos | Boutique de moda femenina</title>
+  <meta name="description" content="Ale Stylos: moda femenina con estilo. Vestidos, blusas, jeans, accesorios y más.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <p>Envíos a todo el Perú · <strong>Envío gratis</strong> desde S/ 199</p>
+  </div>
+
+  <header class="header">
+    <div class="container header__row">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <a href="#inicio" class="logo" aria-label="Ale Stylos - inicio">
+        <img src="img/logo.png" alt="Ale Stylos">
+      </a>
+
+      <form class="search" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="¿Qué estás buscando?" aria-label="Buscar productos">
+        <button type="submit" aria-label="Buscar">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </form>
+
+      <div class="actions">
+        <a href="#" class="action" id="accountBtn">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          <span>Mi cuenta</span>
+        </a>
+        <a href="#" class="action" id="wishBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z"/></svg>
+          <span>Favoritos</span>
+          <b class="badge" id="wishCount">0</b>
+        </a>
+        <button class="action" id="cartBtn" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span>Carrito</span>
+          <b class="badge" id="cartCount">0</b>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="container nav__row">
+        <a href="#catalogo" data-cat="todos">Todo</a>
+        <a href="#catalogo" data-cat="vestidos">Vestidos</a>
+        <a href="#catalogo" data-cat="blusas">Blusas y tops</a>
+        <a href="#catalogo" data-cat="pantalones">Jeans y pantalones</a>
+        <a href="#catalogo" data-cat="faldas">Faldas</a>
+        <a href="#catalogo" data-cat="abrigos">Casacas</a>
+        <a href="#catalogo" data-cat="accesorios">Accesorios</a>
+        <a href="#catalogo" data-cat="ofertas" class="nav__sale">Ofertas</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Nueva colección</p>
+          <h1>Vístete con tu propio estilo</h1>
+          <p>Prendas y accesorios pensados para ti: casual, elegante y siempre a la moda.</p>
+          <div class="hero__cta">
+            <a href="#catalogo" class="btn btn--primary">Ver catálogo</a>
+            <a href="#catalogo" class="btn btn--ghost" data-cat="ofertas">Ver ofertas</a>
+          </div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__shape hero__shape--a"></div>
+          <div class="hero__shape hero__shape--b"></div>
+          <svg class="butterfly" viewBox="0 0 64 64"><path d="M32 30c-4-14-14-22-24-20-4 12 4 22 14 24-8 2-12 10-8 16 8 2 16-4 18-14 2 10 10 16 18 14 4-6 0-14-8-16 10-2 18-12 14-24-10-2-20 6-24 20Z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="perks">
+      <div class="container perks__row">
+        <div><strong>Envíos a todo el país</strong><span>Recíbelo en tu puerta</span></div>
+        <div><strong>Cambios fáciles</strong><span>Hasta 7 días</span></div>
+        <div><strong>Paga como prefieras</strong><span>Yape, Plin, tarjeta</span></div>
+        <div><strong>Atención por WhatsApp</strong><span>Te asesoramos</span></div>
+      </div>
+    </section>
+
+    <section class="section container" id="categorias">
+      <h2 class="section__title">Compra por categoría</h2>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <section class="section container" id="catalogo">
+      <div class="section__head">
+        <h2 class="section__title">Catálogo</h2>
+        <div class="tools">
+          <span id="resultCount" class="muted"></span>
+          <label class="select">
+            <span class="sr-only">Ordenar por</span>
+            <select id="sortSelect">
+              <option value="nuevo">Más nuevos</option>
+              <option value="precio-asc">Precio: menor a mayor</option>
+              <option value="precio-desc">Precio: mayor a menor</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No encontramos productos con esa búsqueda.</p>
+    </section>
+
+    <section class="banner">
+      <div class="container banner__inner">
+        <h2>Únete a Ale Stylos</h2>
+        <p>Recibe novedades y un <strong>10% de descuento</strong> en tu primera compra.</p>
+        <form class="newsletter" id="newsletter">
+          <input type="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico">
+          <button class="btn btn--dark" type="submit">Suscribirme</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img src="img/logo.png" alt="Ale Stylos" class="footer__logo">
+        <p class="muted">Moda femenina con estilo.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <a href="#catalogo" data-cat="vestidos">Vestidos</a>
+        <a href="#catalogo" data-cat="blusas">Blusas y tops</a>
+        <a href="#catalogo" data-cat="accesorios">Accesorios</a>
+        <a href="#catalogo" data-cat="ofertas">Ofertas</a>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <a href="#">Cómo comprar</a>
+        <a href="#">Envíos y entregas</a>
+        <a href="#">Cambios y devoluciones</a>
+        <a href="#">Libro de reclamaciones</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="#">WhatsApp: +51 999 999 999</a>
+        <a href="#">Instagram · TikTok · Facebook</a>
+        <span class="muted">Lun–Sáb 10:00–20:00</span>
+      </div>
+    </div>
+    <div class="footer__bottom">© <span id="year"></span> Ale Stylos. Todos los derechos reservados.</div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/51999999999" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>
+  </a>
+
+  <!-- Carrito lateral -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="drawer__head">
+      <h3>Tu carrito</h3>
+      <button class="icon-btn" id="closeCart" aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot">
+      <div class="total"><span>Total</span><strong id="cartTotal">S/ 0.00</strong></div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
