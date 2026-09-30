@@ -161,11 +161,90 @@
     $("#catalogo").scrollIntoView();
   });
   $("#searchInput").addEventListener("input", e => { if (!e.target.value) { state.query = ""; renderGrid(); } });
-  $("#accountBtn").addEventListener("click", e => { e.preventDefault(); toast("Próximamente: inicio de sesión"); });
   $("#wishBtn").addEventListener("click", e => { e.preventDefault(); toast(`Tienes ${state.wish.length} favorito(s)`); });
   $("#checkoutBtn").addEventListener("click", () => toast(state.cart.length ? "Próximamente: pago en línea" : "Tu carrito está vacío"));
-  $("#newsletter").addEventListener("submit", e => { e.preventDefault(); e.target.reset(); toast("¡Gracias por suscribirte!"); });
   $("#year").textContent = new Date().getFullYear();
+
+
+  // ---------- Cuenta (DEMO) ----------
+  // Solo para probar el diseño: los usuarios viven en el navegador (localStorage).
+  // Cuando exista el backend, estas funciones llamarán a la API y el servidor
+  // decidirá los roles (cliente / administrador).
+  const auth = {
+    users: () => store.get("as_users", []),
+    session: () => store.get("as_session", null),
+    hash: async s => {
+      if (!(window.crypto && crypto.subtle)) return btoa(unescape(encodeURIComponent(s)));
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    },
+  };
+  const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+  function renderAccount() {
+    const u = auth.session();
+    $("#accountLabel").textContent = u ? u.name.split(" ")[0] : "Mi cuenta";
+    $("#authGuest").hidden = !!u;
+    $("#authUser").hidden = !u;
+    if (u) {
+      $("#profileInitial").textContent = u.name.charAt(0).toUpperCase();
+      $("#profileName").textContent = u.name;
+      $("#profileEmail").textContent = u.email;
+      $("#profilePhone").textContent = u.phone || "";
+    }
+  }
+  function openAuth(open) {
+    $("#authModal").hidden = !open;
+    if (open) { renderAccount(); setTab("login"); }
+  }
+  function setTab(tab) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+    $("#loginForm").hidden = tab !== "login";
+    $("#registerForm").hidden = tab !== "register";
+    document.querySelectorAll(".form__error").forEach(p => (p.textContent = ""));
+  }
+
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setTab(t.dataset.tab)));
+  $("#accountBtn").addEventListener("click", e => { e.preventDefault(); openAuth(true); });
+  $("#authClose").addEventListener("click", () => openAuth(false));
+  $("#authModal").addEventListener("click", e => { if (e.target.id === "authModal") openAuth(false); });
+  document.addEventListener("keydown", e => e.key === "Escape" && openAuth(false));
+
+  $("#registerForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const err = $(".form__error", e.target);
+    const email = f.email.trim().toLowerCase();
+    if (f.name.trim().length < 2) return (err.textContent = "Escribe tu nombre completo.");
+    if (!emailOk(email)) return (err.textContent = "Ingresa un correo válido.");
+    if (f.password.length < 6) return (err.textContent = "La contraseña debe tener al menos 6 caracteres.");
+    if (f.password !== f.password2) return (err.textContent = "Las contraseñas no coinciden.");
+    const users = auth.users();
+    if (users.some(u => u.email === email)) return (err.textContent = "Ese correo ya tiene una cuenta.");
+    const user = { name: f.name.trim(), email, phone: f.phone.trim(), role: "cliente", pass: await auth.hash(f.password) };
+    store.set("as_users", [...users, user]);
+    store.set("as_session", { name: user.name, email, phone: user.phone, role: user.role });
+    e.target.reset(); renderAccount(); toast("¡Cuenta creada! Bienvenida");
+    openAuth(false);
+  });
+
+  $("#loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const err = $(".form__error", e.target);
+    const email = f.email.trim().toLowerCase();
+    const user = auth.users().find(u => u.email === email);
+    if (!user || user.pass !== await auth.hash(f.password)) return (err.textContent = "Correo o contraseña incorrectos.");
+    store.set("as_session", { name: user.name, email, phone: user.phone, role: user.role });
+    e.target.reset(); renderAccount(); toast(`Hola, ${user.name.split(" ")[0]}`);
+    openAuth(false);
+  });
+
+  $("#logoutBtn").addEventListener("click", () => {
+    store.set("as_session", null); renderAccount(); openAuth(false); toast("Sesión cerrada");
+  });
+
+  renderAccount();
 
   renderGrid(); renderCart(); renderWish();
 })();

@@ -37,7 +37,7 @@
       <div class="actions">
         <a href="#" class="action" id="accountBtn">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-          <span>Mi cuenta</span>
+          <span id="accountLabel">Mi cuenta</span>
         </a>
         <a href="#" class="action" id="wishBtn">
           <svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z"/></svg>
@@ -120,16 +120,6 @@
       <p class="empty" id="empty" hidden>No encontramos productos con esa búsqueda.</p>
     </section>
 
-    <section class="banner">
-      <div class="container banner__inner">
-        <h2>Únete a Ale Stylos</h2>
-        <p>Recibe novedades y un <strong>10% de descuento</strong> en tu primera compra.</p>
-        <form class="newsletter" id="newsletter">
-          <input type="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico">
-          <button class="btn btn--dark" type="submit">Suscribirme</button>
-        </form>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
@@ -181,6 +171,54 @@
       <button class="btn btn--primary btn--block" id="checkoutBtn">Finalizar compra</button>
     </div>
   </aside>
+
+  <!-- Cuenta: ingreso, registro y perfil -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="icon-btn modal__close" id="authClose" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+
+      <div id="authGuest">
+        <h3 id="authTitle">Bienvenida a Ale Stylos</h3>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="login" role="tab">Ingresar</button>
+          <button class="tab" data-tab="register" role="tab">Crear cuenta</button>
+        </div>
+
+        <form class="form" id="loginForm" novalidate>
+          <label>Correo electrónico<input type="email" name="email" autocomplete="email" required></label>
+          <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+          <p class="form__error" role="alert"></p>
+          <button class="btn btn--primary btn--block" type="submit">Ingresar</button>
+        </form>
+
+        <form class="form" id="registerForm" novalidate hidden>
+          <label>Nombre completo<input type="text" name="name" autocomplete="name" required></label>
+          <label>Correo electrónico<input type="email" name="email" autocomplete="email" required></label>
+          <label>Celular<input type="tel" name="phone" autocomplete="tel" placeholder="999 999 999"></label>
+          <label>Contraseña<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+          <label>Repite la contraseña<input type="password" name="password2" autocomplete="new-password" required></label>
+          <p class="form__error" role="alert"></p>
+          <button class="btn btn--primary btn--block" type="submit">Crear mi cuenta</button>
+        </form>
+        <p class="muted demo-note">Versión de prueba: los datos se guardan solo en este navegador.</p>
+      </div>
+
+      <div id="authUser" hidden>
+        <h3>Mi cuenta</h3>
+        <div class="profile">
+          <div class="profile__avatar" id="profileInitial"></div>
+          <div>
+            <strong id="profileName"></strong>
+            <p class="muted" id="profileEmail"></p>
+            <p class="muted" id="profilePhone"></p>
+          </div>
+        </div>
+        <button class="btn btn--ghost btn--block" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status"></div>
 
