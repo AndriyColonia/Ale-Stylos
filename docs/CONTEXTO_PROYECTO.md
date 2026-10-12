@@ -1,122 +1,116 @@
-# Ale Stylos — Documento de traspaso para otro Claude
+# Ale Stylos: documento de traspaso para otro Claude
 
-> Léelo completo antes de tocar nada. Resume la conversación previa entre el usuario y otra sesión de Claude: qué se quiere, qué se decidió, qué ya existe, qué se le explicó y cómo conviene trabajar con esta persona. El código está en el repo; aquí está lo que el código no cuenta.
+> Léelo completo antes de tocar nada. Resume la conversación con el usuario: qué quiere, qué se decidió, qué existe, qué se le explicó y cómo trabajar con esta persona. El código está en el repo; aquí está lo que el código no cuenta.
 
-Última actualización: 2026-10-12 · Rama de trabajo: `claude/ale-stylos-boutique-frontend-encbqd` · Último commit antes de este documento: `512f71d`
+Última actualización: 2026-10-12. Rama de trabajo: `claude/ale-stylos-boutique-frontend-encbqd` (aún no fusionada con `main`; no hay Pull Request y no se debe crear sin que lo pida).
 
 ---
 
 ## 1. Resumen en 30 segundos
 
-El usuario está creando la **tienda online de una boutique de ropa femenina llamada "Ale Stylos"** (Perú, precios en soles `S/`). Es un puesto físico ya establecido, no tan pequeño, que quiere dar el salto a un mercado más formal con presencia web. Ya compraron el nombre y el logo. Referencia visual: **https://pe.todomoda.com/** (cabecera con buscador, cuenta, favoritos y carrito; menú de categorías; catálogo en cuadrícula).
+El usuario construye la **tienda online de "Ale Stylos"**, boutique de ropa femenina en **Lima, Perú** (precios en soles `S/`). Es un puesto físico establecido que quiere dar el salto a un mercado formal. Ya compraron el nombre y el logo. Referencia visual: https://pe.todomoda.com/.
 
-Estamos en la **fase 1: frontend**. Existe una tienda estática funcional (HTML/CSS/JS puro, sin framework ni build) con catálogo, filtros, favoritos, carrito y un login/registro **de demostración** guardado en el navegador. **No hay backend todavía.**
+Estado: **frontend funcional y completo para una demo**, en HTML/CSS/JS puro (sin framework ni build). Tiene catálogo, ficha de producto con colores y tallas, carrito, cuenta con ubicación, compra en 3 pasos (entrega por tienda o Shalom, pago con tarjeta o Yape), seguimiento de pedidos por fases y correo de confirmación (simulado o con EmailJS). **No hay backend**: usuarios, pedidos y carrito viven en `localStorage` y el pago se simula.
 
 ## 2. Quién es el usuario y cómo hablarle
 
 - **Habla español** (Perú). Responde siempre en español.
-- **Es principiante.** No conocía la diferencia entre frontend y backend, ni cómo clonar un repo, ni el "Restricted Mode" de VS Code. Piensa que una web "se hace en Java". Explica con pasos numerados, nombres exactos de botones y menús, y sin jerga sin definir.
-- Manda **capturas de pantalla** cuando algo falla. Pídele una captura si no se entiende el problema; resolvió varios bloqueos así.
-- Usa **GitHub Desktop + VS Code en Windows**. Quería probar en NetBeans o IntelliJ, y aceptó VS Code + Live Server.
-- Pregunta lo que no entiende ("no la veo clara esa idea"). Valora que le digas con franqueza si algo no es buena idea.
-- Pide cosas con frases sueltas y varias a la vez; hay que separar las peticiones y contestar todas.
-- Prefiere que **veas tú mismo que funciona** (lo hicimos con Playwright y capturas) antes de decirle "listo".
+- **Es principiante.** No conocía la diferencia entre frontend y backend, ni cómo clonar ni el "Restricted Mode" de VS Code, y creía que una web "se hace en Java". Explica con pasos numerados, nombres exactos de botones y sin jerga sin definir.
+- Manda **capturas de pantalla** cuando algo falla; pídeselas si no se entiende el problema.
+- Usa **GitHub Desktop + VS Code + Live Server en Windows**.
+- Pide varias cosas en un mismo mensaje y con frases sueltas: sepáralas y responde todas.
+- Valora la franqueza ("no la veo clara esa idea") y quiere que pruebes antes de decir "listo".
+- Pidió diseño "funcionable pero llamativo, no exagerado".
 
-## 3. Objetivo del proyecto y alcance
+## 3. Decisiones tomadas
 
-1. **Frontend de la tienda** (hecho en gran parte): catálogo, categorías, carrito, cuenta de usuario.
-2. **Backend en Java** (pendiente, el usuario lo da por hecho): se le explicó que el frontend no se hace en Java y que Java entra después como API, recomendando **Spring Boot + base de datos**.
-3. **Panel de administración** (pendiente): para que la dueña gestione productos, precios y pedidos.
-4. **Publicación** (pendiente): hosting gratis para el frontend; luego hosting para el backend.
-5. **Pagos** (pendiente, aún no hablado a fondo): el frontend menciona Yape, Plin y tarjeta, pero nada está integrado.
-
-## 3.1 Decisiones tomadas en la conversación
-
-| Tema | Decisión / explicación dada |
+| Tema | Decisión |
 |---|---|
-| ¿Frontend en Java? | No. HTML + CSS + JavaScript. Java será el backend más adelante (Spring Boot). |
-| Editor | **VS Code + extensión Live Server.** IntelliJ/NetBeans sirven pero son menos cómodos para HTML/JS. No hace falta Antigravity. |
-| Hosting gratis del frontend | Opciones explicadas: **GitHub Pages, Netlify, Cloudflare Pages**. El amigo del usuario le dijo que la primera web sale gratis en la nube; es cierto para sitios estáticos. Para backend: Render o Railway. Dominio propio sí cuesta (~S/ 50–70 al año). |
-| Login de administrador | Se acordó **NO hacer un login aparte**. Un solo login con **roles** (cliente / administrador); el backend asigna el rol y el panel solo aparece para el admin. No se puso ninguna contraseña de admin en el frontend porque cualquiera la leería. |
-| Newsletter | Se **eliminó** el bloque "Únete a Ale Stylos" a petición del usuario. No reintroducirlo salvo que lo pida. |
-| Caveman | El usuario pidió estudiarlo (https://github.com/JuliusBrussee/caveman). Es una skill que hace que el agente responda en estilo telegráfico para gastar menos tokens (`npx skills add JuliusBrussee/caveman -g`, `/caveman lite|full|ultra`, `stop caveman` para salir). Ahorro modesto (~8,5 % de tokens de salida según el repo), añade ~1.000 tokens de instrucciones por llamada. **Se le recomendó no usarlo por ahora** porque está aprendiendo y necesita explicaciones largas. No está instalado. Si el usuario insiste, es decisión suya. |
-| Skills de frontend | Se mencionó que existe una skill de diseño frontend en el marketplace de plugins de Claude Code (`/plugin`). No se instaló ni se probó. |
+| ¿Frontend en Java? | No: HTML + CSS + JS. Java será el backend (Spring Boot) más adelante. |
+| Editor | VS Code + Live Server. |
+| Hosting | Frontend gratis en GitHub Pages, Netlify o Cloudflare Pages; backend en Render o Railway. Dominio propio ~S/ 50–70 al año. **Nada publicado todavía.** El repo parece privado (candado en GitHub Desktop); GitHub Pages gratis exige repo público. |
+| Login de admin | **Un solo login con roles** (cliente / administrador). El backend asigna el rol. No hay ninguna contraseña de admin en el frontend. Los usuarios nuevos se crean con `role: "cliente"`. |
+| Newsletter | Eliminado a petición del usuario. No reintroducir. |
+| Entrega | **Recojo en tienda** (gratis, 2 fases) o **envío por Shalom** (3 fases): S/ 20 si el destino es Lima Metropolitana o Callao ("distrital"), S/ 30 para el resto ("provincial"). Valores en `js/config.js`. Se quitó la promesa inventada de "envío gratis desde S/ 199". |
+| Fases del pedido | Tienda: Pagado, Listo para recoger. Shalom: Pagado, Enviado por Shalom (salió de la tienda), Listo en agencia Shalom. Las definió el usuario. |
+| Pagos | UI típica de pasarela peruana: tarjeta (Visa, Mastercard, Amex, Diners) con detección de marca, Luhn, vencimiento y CVV; **Yape con celular + código de aprobación de 6 dígitos** (como Culqi o Izipay). Simulado: no se guarda la tarjeta, solo marca y últimos 4 dígitos. |
+| Correo | Al pagar se "envía" la confirmación. Sin claves de EmailJS se simula y se ve en Mis compras; con claves en `js/config.js` se envía de verdad (ver `docs/CORREO_EMAILJS.md`). |
+| Registro | Pide nombre, correo, celular (9 dígitos, empieza en 9), **departamento, provincia y distrito**. Lima y Callao tienen la lista oficial de distritos (43 y 7); el resto se escribe a mano. |
+| Caveman | Skill para respuestas telegráficas (https://github.com/JuliusBrussee/caveman). Se le recomendó **no usarla por ahora** porque está aprendiendo. No está instalada. |
+| Skill de diseño | Se usó `frontend-design` (en `/mnt/skills/public/frontend-design/SKILL.md` del entorno remoto). Ver la sección 5. |
 
-## 4. Estado actual del repo
-
-Repo: `AndriyColonia/Ale-Stylos` (GitHub). Rama `main` solo tiene `README.md` y `.gitignore` (plantilla de Java). **Todo el trabajo está en la rama `claude/ale-stylos-boutique-frontend-encbqd`**; todavía no se ha fusionado con `main` (se le ofreció hacerlo cuando esté conforme con el diseño). No se ha creado ningún Pull Request y no se debe crear sin que lo pida.
+## 4. Estado del repo
 
 ```
-index.html          Página única (SPA simple con anclas)
-css/styles.css      Todos los estilos
-js/products.js      Datos de ejemplo: CATEGORIES y PRODUCTS (16 productos)
-js/app.js           Lógica: catálogo, filtros, carrito, favoritos, cuenta (demo)
-img/logo.png        Logo de la marca (el que subió el usuario)
-docs/               Este documento
+index.html            Página única con ventanas (modales) para producto, cuenta, compras y checkout
+css/styles.css        Estilos (tokens en :root)
+js/config.js          Datos del negocio (mayormente "por confirmar"), envíos, EmailJS, flag demo
+js/ubigeo.js          Departamentos/provincias/distritos y cálculo de zona de envío
+js/products.js        16 productos de ejemplo con colores, tallas, agotados e images: []
+js/app.js             Catálogo, ficha de producto, carrito, favoritos, modales; publica window.AS
+js/cuenta.js          Login, registro, Mis datos, Mis compras (seguimiento + vista del correo)
+js/checkout.js        Entrega, pago, creación del pedido, correo, confirmación
+img/logo.png          Logo
+img/productos/        Fotos de productos (vacío; ver LEEME.md)
+docs/                 Este documento y la guía de EmailJS
 ```
 
-### Qué funciona (probado con Playwright, sin errores de consola)
-- Barra superior de envíos, cabecera sticky con logo, buscador, **Mi cuenta / Favoritos / Carrito** (con contadores), menú de categorías.
-- Portada con degradado lila y mariposa animada, franja de ventajas, categorías, catálogo con chips, orden por precio/novedad, etiquetas "Nuevo" y "-X %".
-- **Carrito lateral** persistido en `localStorage` (`as_cart`), favoritos (`as_wish`).
-- **Cuenta (demo):** modal con pestañas Ingresar / Crear cuenta, validación (contraseñas iguales, correo válido, mínimo 6 caracteres, correo duplicado), perfil con cerrar sesión. Usuarios en `localStorage` (`as_users`, `as_session`), contraseña con SHA‑256 vía `crypto.subtle` (con respaldo en `btoa` si no hay contexto seguro). **Es solo maqueta; no es seguridad real.** Todos los usuarios nuevos reciben `role: "cliente"`.
-- Responsive (menú hamburguesa en móvil).
-- Botón flotante de WhatsApp.
+Orden de carga de scripts: config, ubigeo, products, app, cuenta, checkout. Sin módulos ES (funciona también con doble clic en el archivo).
 
-### Qué NO existe aún
-Páginas de producto individual, checkout/pagos, recuperación de contraseña, panel admin, backend, base de datos, fotos reales, páginas legales, SEO real, favoritos como página.
+### Funciona (probado con Playwright en escritorio y móvil, sin errores de JS)
+- Catálogo: búsqueda, filtros por categoría, Ofertas, Favoritos (el botón del header filtra favoritos), orden por precio o novedad.
+- Ficha de producto en ventana con URL compartible `#producto/ID`: precio, precio anterior, % y "Ahorras S/ X", colores (la ilustración cambia de color), tallas con agotadas tachadas, guía de tallas, material. Exige talla antes de agregar.
+- Carrito (`as_cart_v2`): líneas por producto + color + talla, cantidades, subtotal.
+- **Animación de marca:** una mariposa rosa vuela del botón al carrito al agregar (respeta `prefers-reduced-motion`).
+- Compra: si no hay sesión, abre login/registro con aviso y luego continúa al checkout. Paso 1, entrega (Shalom pide destino, agencia, nombre y DNI de quien recoge, celular). Paso 2, pago. Paso 3, confirmación con número de pedido `AS-XXXXXX`.
+- Mis compras: pedidos con productos, entrega, barra de fases con fechas, correo de confirmación y botón **"Avanzar al siguiente estado (prueba)"** (solo con `CONFIG.demo = true`) para simular lo que hará el admin.
+- Mis datos: editar nombre, celular y ubicación; cerrar sesión.
 
-### Datos inventados que hay que reemplazar por reales
-WhatsApp `+51 999 999 999` (y el enlace `wa.me/51999999999`), redes sociales (texto sin enlaces), horario "Lun–Sáb 10:00–20:00", envío gratis desde `S/ 199`, cambios "hasta 7 días", todos los productos y precios, textos de la portada. **Pregúntale al usuario los datos reales antes de darlos por buenos.**
+### Claves de localStorage
+`as_users` (con hash SHA‑256 de la contraseña, solo demo), `as_session` (`{email}`), `as_orders`, `as_cart_v2`, `as_wish`.
 
-## 5. Identidad visual
+### Pendiente o inventado (no presentar como real)
+- **Fotos reales: no hay.** El usuario pidió fotos reales de bancos de imágenes, pero la red del entorno remoto bloqueó `unsplash.com`, `images.unsplash.com` y `www.pexels.com` (solo permite GitHub y registros de paquetes). No se pusieron enlaces sin verificar. Se dejó un sistema de ilustraciones SVG por tipo de prenda pintadas con el color elegido, y `images: []` listo para llenar (`img/productos/LEEME.md`). Para descargarlas, el usuario debe añadir esos dominios en *Allowed domains* de la configuración de red del entorno (https://code.claude.com/docs/en/cloud-environments#network-access). Las mejores fotos son las propias de la tienda.
+- Datos por confirmar en `js/config.js`: dirección de la tienda, WhatsApp (`+51 999 999 999`), horario y tiempo de preparación. El usuario dijo que enviará ubicación, teléfono y datos privados de la tienda **después**. No inventarlos.
+- Productos y precios son de ejemplo.
+- Libro de reclamaciones y páginas de ayuda: enlaces `#` (el libro es obligatorio en Perú para vender al público).
 
-El logo es "Ale" en caligrafía negra con una **mariposa rosada** sobre fondo lila, y "STYLOS" en mayúsculas espaciadas. Paleta usada (variables CSS en `:root`):
+## 5. Diseño (skill frontend-design)
 
-- Lila de fondo `#f3e6f3`, lila oscuro `#e8d3ea`
-- Rosa acento `#ec5b8e` (hover `#d4437a`)
-- Tinta `#141414`, gris `#6d6570`, línea `#eadfec`
-- Tipografías: **Playfair Display** (títulos) y **Jost** (texto), vía Google Fonts. En el sandbox de Claude no cargan las fuentes de Google (sin red), así que las capturas allí muestran otra tipografía; en el equipo del usuario sí se ven bien.
+- **Paleta del logo:** lila `#F2E5F1` (fondo del logo), negro puro `#000` (tinta del logo), mariposa `#E5538A` (solo decorativo), rosa `#C2366B` para botones (contraste 5,2:1 con blanco) y gris ciruela `#6B6070` para textos secundarios.
+- **Tipografía:** Bodoni Moda (títulos, tono de revista de moda) y Jost (texto, geométrica como el "STYLOS" del logo).
+- **Un solo elemento memorable:** la mariposa (posada en la percha de la portada y volando al carrito). Todo lo demás es sobrio.
+- **Se evitó a propósito:** etiquetas en MAYÚSCULAS sobre títulos, separadores con "·", degradados decorativos, tarjetas idénticas con sombra y numeración decorativa. Los pasos 1-2-3 del checkout sí son una secuencia real.
+- Radios jerarquizados: 6 px en imágenes, 10 px en controles, 18 px en ventanas y píldoras en botones.
+- Responsive con menú hamburguesa; las ventanas suben desde abajo en el celular.
 
-El logo se recorta en círculo en la cabecera (`object-fit: cover`); se vio pequeño en la captura, posible mejora.
+## 6. Cómo trabaja el usuario con el repo
 
-## 6. Cómo trabaja el usuario con el repo (importante)
+- Clonó con GitHub Desktop; abre la carpeta en VS Code y usa Live Server.
+- Problemas ya resueltos: enlace de clonado roto, estar en `main` en vez de la rama de trabajo, workspace virtual, Restricted Mode y la confusión entre Fetch y Pull. **Para traer cambios: Fetch origin y luego Pull origin.**
 
-- Clonó con **GitHub Desktop** y abre la carpeta en VS Code. Ve la página con **Live Server** (clic derecho en `index.html` → *Open with Live Server*) o con "Open in Integrated Browser".
-- **Problemas ya resueltos con él** (no los repitas, pero ten en cuenta que pueden reaparecer):
-  1. Enlace de clonado roto (`git-client:/clone` daba 404): se le indicó clonar desde GitHub Desktop.
-  2. Solo veía `.gitignore` y `README.md`: estaba en `main`. **Hay que cambiar a la rama `claude/ale-stylos-boutique-frontend-encbqd`.**
-  3. Live Server "no soporta virtual workspaces": había abierto el repo como workspace virtual de GitHub. Necesita la copia local clonada.
-  4. Live Server no aparecía por **Restricted Mode** de VS Code: se le dijo que confíe en la carpeta (Trust).
-  5. Confusión entre **Fetch** y **Pull** en GitHub Desktop: "Fetch origin" solo descarga info; para aplicar los cambios hay que pulsar **Pull origin**. En su última captura el botón seguía diciendo "Fetch origin" y no había cambios locales; no se confirmó que ya hiciera el pull del último commit (login). Verifica con él.
-- Aclaración que se le dio sobre privacidad: si el repo es privado solo lo ven colaboradores invitados (Settings → Collaborators); para que cualquiera vea la **tienda funcionando** hay que publicarla (GitHub Pages desde la rama, en *Settings → Pages*; el sitio quedaría en `https://andriycolonia.github.io/Ale-Stylos/`). En plan gratis, Pages exige repo público; con repo privado usar Netlify o Cloudflare Pages. **No se ha publicado nada todavía y no se sabe si el repo es público o privado** (en GitHub Desktop sale con candado, lo que sugiere privado).
+## 7. Notas del entorno remoto
 
-## 7. Notas técnicas del entorno donde se trabajó (sesión anterior)
+- Rama obligatoria: `claude/ale-stylos-boutique-frontend-encbqd`. Commits con las líneas de atribución que indique el sistema. Sin identificadores de modelo en el repo.
+- La red solo permite GitHub y registros de paquetes; Google Fonts tampoco carga ahí (en el PC del usuario sí).
+- Verificación: `python3 -m http.server 8000` y Playwright con `executablePath: '/opt/pw-browsers/chromium'` y `NODE_PATH=$(npm root -g)`.
+- Bash falló de forma intermitente en una sesión anterior; como alternativa se usó `mcp__github__push_files` (solo archivos de texto).
 
-- La sesión corría en un contenedor remoto de Claude Code en la web, con acceso a GitHub vía herramientas MCP (no `gh`). Rama de desarrollo obligatoria: `claude/ale-stylos-boutique-frontend-encbqd`; no se debe empujar a otra sin permiso.
-- **La herramienta Bash falló de forma intermitente** (clasificador de permisos sin veredicto) y volvió a funcionar. Cuando no funcionó, se subieron archivos de texto con `mcp__github__push_files`. Los binarios (logo) no se pueden subir así; se esperó a que Bash volviera para copiar `img/logo.png`.
-- Verificación: `python3 -m http.server 8000` + Playwright con Chromium en `/opt/pw-browsers/chromium` (`executablePath`), usando `NODE_PATH=$(npm root -g)`.
-- Convención de commits: terminar con las líneas de atribución que indique el sistema (Co-Authored-By y Claude-Session). No incluir identificadores de modelo en artefactos del repo.
-- No crear Pull Request salvo petición explícita.
+## 8. Próximos pasos recomendados
 
-## 8. Próximos pasos propuestos (en orden)
+1. El usuario hace Pull y prueba la demo; recoger sus comentarios de diseño.
+2. **Datos reales** de la tienda (dirección, WhatsApp, horario) en `js/config.js`, y fotos propias en `img/productos/`.
+3. **Publicar** una vista previa (Netlify o Cloudflare Pages si el repo es privado).
+4. **Backend Java/Spring Boot**: productos, stock por talla y color, usuarios con contraseñas cifradas en el servidor, roles CLIENTE/ADMIN, pedidos y sus estados, envío de correo desde el servidor.
+5. **Panel admin** protegido por rol: cargar productos y fotos, cambiar el estado de los pedidos (reemplaza el botón de prueba) y ver pagos de Yape.
+6. **Pasarela de pago real** (Culqi, Izipay, Niubiz o Mercado Pago): tarjeta y Yape tokenizados en su formulario; nunca procesar números de tarjeta en nuestro código.
+7. Páginas legales: Libro de reclamaciones, términos, cambios y devoluciones, privacidad.
+8. Fusionar la rama con `main` cuando el usuario apruebe.
 
-El usuario no eligió todavía; la última propuesta fue "página de producto o carrito/checkout". Mi recomendación:
+## 9. Reglas prácticas
 
-1. **Confirmar con el usuario que ya ve el login** (Pull origin + recargar) y qué opina del diseño; recoger cambios de colores, portada y textos.
-2. **Datos reales**: WhatsApp, redes, horarios, políticas de envío/cambio, categorías reales y algunos productos con fotos.
-3. **Página de producto** (galería, tallas, colores, "agregar al carrito") y ordenar la navegación (hoy todo es una sola página con anclas).
-4. **Publicar** una vista previa pública (Netlify/Cloudflare Pages o GitHub Pages) para que otras personas la vean sin cuenta de GitHub.
-5. **Backend con Java/Spring Boot**: API de productos, autenticación real (con hash de contraseñas en servidor, no en el navegador), roles `CLIENTE`/`ADMIN`, pedidos, base de datos (PostgreSQL o MySQL). Migrar `products.js` y el login demo a la API.
-6. **Panel admin** protegido por rol.
-7. **Pagos y entrega** (Yape/Plin/tarjeta, costos de envío) y páginas legales (incluido el Libro de Reclamaciones, obligatorio en Perú para negocios que venden al público).
-8. Cuando el diseño esté aprobado, **fusionar la rama con `main`**.
-
-## 9. Reglas prácticas para continuar
-
-- Mantén HTML/CSS/JS **sin framework** mientras sea una maqueta; si se introduce uno (React, Vite…) justifícalo y guíalo paso a paso, porque el usuario es principiante.
-- Respeta el estilo existente: BEM ligero en CSS, variables en `:root`, sin dependencias, accesibilidad básica (`aria-label`, foco visible).
-- Cualquier dato personal real (correos, teléfonos de clientes) **no debe guardarse en el repo**.
-- Antes de decir "listo": ejecuta la página, prueba el flujo y revisa la consola.
-- No inventes datos del negocio ni los presentes como reales; márcalos como pendientes.
-- Comunica con claridad cuándo algo es una demo (el login actual lo es) para que no se publique pensando que es seguro.
+- Mantener HTML/CSS/JS sin framework mientras sea maqueta; si se cambia, justificarlo y guiar paso a paso.
+- Escapar todo dato del usuario antes de meterlo en `innerHTML` (`AS.esc`).
+- No guardar datos personales reales en el repo. No inventar datos del negocio.
+- Antes de decir "listo": ejecutar la página, probar el flujo y revisar la consola.
+- Dejar claro qué es demo: login, pagos y correo lo son.

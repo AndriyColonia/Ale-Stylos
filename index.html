@@ -3,63 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ale Stylos | Boutique de moda femenina</title>
-  <meta name="description" content="Ale Stylos: moda femenina con estilo. Vestidos, blusas, jeans, accesorios y más.">
+  <title>Ale Stylos | Moda femenina</title>
+  <meta name="description" content="Ale Stylos: vestidos, blusas, jeans y accesorios. Recojo gratis en tienda y envíos con Shalom a todo el Perú.">
+  <meta name="theme-color" content="#F2E5F1">
   <link rel="icon" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="skip" href="#catalogo">Ir al catálogo</a>
 
   <div class="topbar">
-    <p>Envíos a todo el Perú · <strong>Envío gratis</strong> desde S/ 199</p>
+    <p>Recojo gratis en tienda</p>
+    <p>Envíos con Shalom a todo el Perú</p>
   </div>
 
   <header class="header">
     <div class="container header__row">
-      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
         <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
 
-      <a href="#inicio" class="logo" aria-label="Ale Stylos - inicio">
-        <img src="img/logo.png" alt="Ale Stylos">
+      <a href="#inicio" class="logo" aria-label="Ale Stylos, ir al inicio">
+        <img src="img/logo.png" alt="Ale Stylos" width="72" height="72">
       </a>
 
       <form class="search" id="searchForm" role="search">
-        <input type="search" id="searchInput" placeholder="¿Qué estás buscando?" aria-label="Buscar productos">
+        <input type="search" id="searchInput" placeholder="Busca vestidos, jeans, aretes…" aria-label="Buscar productos">
         <button type="submit" aria-label="Buscar">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
       </form>
 
       <div class="actions">
-        <a href="#" class="action" id="accountBtn">
+        <button class="action" id="accountBtn">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
           <span id="accountLabel">Mi cuenta</span>
-        </a>
-        <a href="#" class="action" id="wishBtn">
+        </button>
+        <button class="action" id="wishBtn">
           <svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z"/></svg>
           <span>Favoritos</span>
-          <b class="badge" id="wishCount">0</b>
-        </a>
-        <button class="action" id="cartBtn" aria-label="Abrir carrito">
+          <b class="badge" id="wishCount" data-zero="true">0</b>
+        </button>
+        <button class="action" id="cartBtn">
           <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
           <span>Carrito</span>
-          <b class="badge" id="cartCount">0</b>
+          <b class="badge" id="cartCount" data-zero="true">0</b>
         </button>
       </div>
     </div>
 
-    <nav class="nav" id="nav">
+    <nav class="nav" id="nav" aria-label="Categorías">
       <div class="container nav__row">
         <a href="#catalogo" data-cat="todos">Todo</a>
         <a href="#catalogo" data-cat="vestidos">Vestidos</a>
         <a href="#catalogo" data-cat="blusas">Blusas y tops</a>
         <a href="#catalogo" data-cat="pantalones">Jeans y pantalones</a>
         <a href="#catalogo" data-cat="faldas">Faldas</a>
-        <a href="#catalogo" data-cat="abrigos">Casacas</a>
+        <a href="#catalogo" data-cat="abrigos">Casacas y blazers</a>
         <a href="#catalogo" data-cat="accesorios">Accesorios</a>
         <a href="#catalogo" data-cat="ofertas" class="nav__sale">Ofertas</a>
       </div>
@@ -70,29 +73,24 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__text">
-          <p class="eyebrow">Nueva colección</p>
           <h1>Vístete con tu propio estilo</h1>
-          <p>Prendas y accesorios pensados para ti: casual, elegante y siempre a la moda.</p>
+          <p>Vestidos, blusas, jeans y accesorios elegidos uno por uno. Recógelos gratis en tienda o te los enviamos con Shalom a cualquier lugar del Perú.</p>
           <div class="hero__cta">
-            <a href="#catalogo" class="btn btn--primary">Ver catálogo</a>
+            <a href="#catalogo" class="btn btn--primary" data-cat="todos">Ver catálogo</a>
             <a href="#catalogo" class="btn btn--ghost" data-cat="ofertas">Ver ofertas</a>
           </div>
         </div>
-        <div class="hero__art" aria-hidden="true">
-          <div class="hero__shape hero__shape--a"></div>
-          <div class="hero__shape hero__shape--b"></div>
-          <svg class="butterfly" viewBox="0 0 64 64"><path d="M32 30c-4-14-14-22-24-20-4 12 4 22 14 24-8 2-12 10-8 16 8 2 16-4 18-14 2 10 10 16 18 14 4-6 0-14-8-16 10-2 18-12 14-24-10-2-20 6-24 20Z"/></svg>
-        </div>
+        <div class="hero__art" id="heroArt" aria-hidden="true"></div>
       </div>
     </section>
 
-    <section class="perks">
-      <div class="container perks__row">
-        <div><strong>Envíos a todo el país</strong><span>Recíbelo en tu puerta</span></div>
-        <div><strong>Cambios fáciles</strong><span>Hasta 7 días</span></div>
-        <div><strong>Paga como prefieras</strong><span>Yape, Plin, tarjeta</span></div>
-        <div><strong>Atención por WhatsApp</strong><span>Te asesoramos</span></div>
-      </div>
+    <section class="perks" aria-label="Beneficios">
+      <ul class="container perks__row">
+        <li><strong>Recojo gratis en tienda</strong><span>Listo en 1 a 2 días hábiles</span></li>
+        <li><strong>Envíos con Shalom</strong><span>S/ 20 en Lima y Callao, S/ 30 a provincias</span></li>
+        <li><strong>Paga con tarjeta o Yape</strong><span>Visa, Mastercard, American Express y Diners</span></li>
+        <li><strong>Te asesoramos por WhatsApp</strong><span>Tallas, colores y stock</span></li>
+      </ul>
     </section>
 
     <section class="section container" id="categorias">
@@ -102,57 +100,59 @@
 
     <section class="section container" id="catalogo">
       <div class="section__head">
-        <h2 class="section__title">Catálogo</h2>
+        <h2 class="section__title" id="catalogTitle">Catálogo</h2>
         <div class="tools">
-          <span id="resultCount" class="muted"></span>
+          <span id="resultCount" class="muted" aria-live="polite"></span>
           <label class="select">
             <span class="sr-only">Ordenar por</span>
             <select id="sortSelect">
-              <option value="nuevo">Más nuevos</option>
-              <option value="precio-asc">Precio: menor a mayor</option>
-              <option value="precio-desc">Precio: mayor a menor</option>
+              <option value="nuevo">Lo más nuevo</option>
+              <option value="precio-asc">Precio: de menor a mayor</option>
+              <option value="precio-desc">Precio: de mayor a menor</option>
             </select>
           </label>
         </div>
       </div>
       <div class="chips" id="chips"></div>
       <div class="grid" id="grid"></div>
-      <p class="empty" id="empty" hidden>No encontramos productos con esa búsqueda.</p>
+      <div class="empty" id="empty" hidden>
+        <p id="emptyText">No encontramos productos con esa búsqueda.</p>
+        <button class="btn btn--ghost" data-cat="todos">Ver todo el catálogo</button>
+      </div>
     </section>
-
   </main>
 
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <img src="img/logo.png" alt="Ale Stylos" class="footer__logo">
-        <p class="muted">Moda femenina con estilo.</p>
+        <img src="img/logo.png" alt="Ale Stylos" class="footer__logo" width="96" height="96">
+        <p class="muted">Moda femenina con envíos a todo el Perú.</p>
       </div>
       <div>
-        <h4>Tienda</h4>
+        <h3>Tienda</h3>
         <a href="#catalogo" data-cat="vestidos">Vestidos</a>
         <a href="#catalogo" data-cat="blusas">Blusas y tops</a>
         <a href="#catalogo" data-cat="accesorios">Accesorios</a>
         <a href="#catalogo" data-cat="ofertas">Ofertas</a>
       </div>
       <div>
-        <h4>Ayuda</h4>
+        <h3>Ayuda</h3>
         <a href="#">Cómo comprar</a>
-        <a href="#">Envíos y entregas</a>
+        <a href="#">Envíos y recojo</a>
         <a href="#">Cambios y devoluciones</a>
         <a href="#">Libro de reclamaciones</a>
       </div>
       <div>
-        <h4>Contacto</h4>
-        <a href="#">WhatsApp: +51 999 999 999</a>
-        <a href="#">Instagram · TikTok · Facebook</a>
-        <span class="muted">Lun–Sáb 10:00–20:00</span>
+        <h3>Contacto</h3>
+        <a href="#" id="footerWhatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <span class="muted" id="footerHorario"></span>
+        <span class="muted" id="footerDireccion"></span>
       </div>
     </div>
-    <div class="footer__bottom">© <span id="year"></span> Ale Stylos. Todos los derechos reservados.</div>
+    <p class="footer__bottom">© <span id="year"></span> Ale Stylos. Todos los derechos reservados.</p>
   </footer>
 
-  <a class="whatsapp" href="https://wa.me/51999999999" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <a class="whatsapp" id="whatsappFab" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>
   </a>
 
@@ -160,69 +160,224 @@
   <div class="overlay" id="overlay" hidden></div>
   <aside class="drawer" id="drawer" aria-label="Carrito de compras" aria-hidden="true">
     <div class="drawer__head">
-      <h3>Tu carrito</h3>
+      <h2>Tu carrito</h2>
       <button class="icon-btn" id="closeCart" aria-label="Cerrar carrito">
         <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
       </button>
     </div>
     <div class="drawer__body" id="cartItems"></div>
-    <div class="drawer__foot">
-      <div class="total"><span>Total</span><strong id="cartTotal">S/ 0.00</strong></div>
-      <button class="btn btn--primary btn--block" id="checkoutBtn">Finalizar compra</button>
+    <div class="drawer__foot" id="cartFoot">
+      <div class="total"><span>Subtotal</span><strong id="cartTotal">S/ 0.00</strong></div>
+      <p class="muted small">El envío se calcula cuando eliges cómo recibir tu pedido.</p>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">Continuar compra</button>
     </div>
   </aside>
 
-  <!-- Cuenta: ingreso, registro y perfil -->
-  <div class="modal" id="authModal" hidden>
-    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-      <button class="icon-btn modal__close" id="authClose" aria-label="Cerrar">
+  <!-- Producto -->
+  <div class="modal" id="productModal" hidden>
+    <div class="modal__box modal__box--wide" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button class="icon-btn modal__close" data-close aria-label="Cerrar">
         <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
       </button>
+      <div id="pmBody"></div>
+    </div>
+  </div>
 
-      <div id="authGuest">
-        <h3 id="authTitle">Bienvenida a Ale Stylos</h3>
-        <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="login" role="tab">Ingresar</button>
-          <button class="tab" data-tab="register" role="tab">Crear cuenta</button>
-        </div>
-
-        <form class="form" id="loginForm" novalidate>
-          <label>Correo electrónico<input type="email" name="email" autocomplete="email" required></label>
-          <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
-          <p class="form__error" role="alert"></p>
-          <button class="btn btn--primary btn--block" type="submit">Ingresar</button>
-        </form>
-
-        <form class="form" id="registerForm" novalidate hidden>
-          <label>Nombre completo<input type="text" name="name" autocomplete="name" required></label>
-          <label>Correo electrónico<input type="email" name="email" autocomplete="email" required></label>
-          <label>Celular<input type="tel" name="phone" autocomplete="tel" placeholder="999 999 999"></label>
-          <label>Contraseña<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
-          <label>Repite la contraseña<input type="password" name="password2" autocomplete="new-password" required></label>
-          <p class="form__error" role="alert"></p>
-          <button class="btn btn--primary btn--block" type="submit">Crear mi cuenta</button>
-        </form>
-        <p class="muted demo-note">Versión de prueba: los datos se guardan solo en este navegador.</p>
+  <!-- Ingresar / crear cuenta -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="icon-btn modal__close" data-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <h2 class="modal__title" id="authTitle">Tu cuenta Ale Stylos</h2>
+      <p class="notice" id="authNotice" hidden></p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="login" role="tab" aria-selected="true">Ingresar</button>
+        <button class="tab" data-tab="register" role="tab" aria-selected="false">Crear cuenta</button>
       </div>
 
-      <div id="authUser" hidden>
-        <h3>Mi cuenta</h3>
-        <div class="profile">
-          <div class="profile__avatar" id="profileInitial"></div>
-          <div>
-            <strong id="profileName"></strong>
-            <p class="muted" id="profileEmail"></p>
-            <p class="muted" id="profilePhone"></p>
-          </div>
+      <form class="form" id="loginForm" novalidate>
+        <label>Correo electrónico<input type="email" name="email" autocomplete="email" required></label>
+        <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+        <p class="form__error" role="alert"></p>
+        <button class="btn btn--primary btn--block" type="submit">Ingresar</button>
+      </form>
+
+      <form class="form" id="registerForm" novalidate hidden>
+        <label>Nombre completo<input type="text" name="name" autocomplete="name" required></label>
+        <label>Correo electrónico<input type="email" name="email" autocomplete="email" required></label>
+        <label>Celular<input type="tel" name="phone" autocomplete="tel" inputmode="numeric" maxlength="9" placeholder="9XXXXXXXX" required></label>
+        <fieldset class="loc-set">
+          <legend>¿Dónde vives?</legend>
+          <p class="hint">Lo usamos para calcular tu envío.</p>
+          <div class="loc" id="regLoc"></div>
+        </fieldset>
+        <label>Contraseña<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+        <label>Repite la contraseña<input type="password" name="password2" autocomplete="new-password" required></label>
+        <p class="form__error" role="alert"></p>
+        <button class="btn btn--primary btn--block" type="submit">Crear mi cuenta</button>
+      </form>
+      <p class="demo-note" data-demo>Versión de prueba: las cuentas se guardan solo en este navegador.</p>
+    </div>
+  </div>
+
+  <!-- Mi cuenta: compras y datos -->
+  <div class="modal" id="accountModal" hidden>
+    <div class="modal__box modal__box--wide" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+      <button class="icon-btn modal__close" data-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <div class="acc__head">
+        <div class="avatar" id="accInitial"></div>
+        <div>
+          <h2 class="modal__title modal__title--left" id="accTitle">Mi cuenta</h2>
+          <p class="muted" id="accEmail"></p>
         </div>
-        <button class="btn btn--ghost btn--block" id="logoutBtn">Cerrar sesión</button>
+      </div>
+      <div class="tabs tabs--left" role="tablist">
+        <button class="tab active" data-acc="compras" role="tab" aria-selected="true">Mis compras</button>
+        <button class="tab" data-acc="datos" role="tab" aria-selected="false">Mis datos</button>
+      </div>
+      <div id="accCompras"></div>
+      <form class="form" id="accDatos" novalidate hidden>
+        <label>Nombre completo<input type="text" name="name" autocomplete="name" required></label>
+        <label>Celular<input type="tel" name="phone" inputmode="numeric" maxlength="9" required></label>
+        <fieldset class="loc-set">
+          <legend>Ubicación</legend>
+          <div class="loc" id="accLoc"></div>
+        </fieldset>
+        <p class="form__error" role="alert"></p>
+        <div class="form__row">
+          <button class="btn btn--primary" type="submit">Guardar cambios</button>
+          <button class="btn btn--ghost" type="button" id="logoutBtn">Cerrar sesión</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Finalizar compra -->
+  <div class="modal" id="checkoutModal" hidden>
+    <div class="modal__box modal__box--wide checkout" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+      <button class="icon-btn modal__close" data-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <h2 class="modal__title modal__title--left" id="coTitle">Finalizar compra</h2>
+      <ol class="steps" id="coSteps">
+        <li data-step="1">Entrega</li>
+        <li data-step="2">Pago</li>
+        <li data-step="3">Confirmación</li>
+      </ol>
+
+      <div class="checkout__grid">
+        <div class="checkout__main">
+          <!-- Paso 1: entrega -->
+          <form class="form" id="coEntrega" novalidate>
+            <div class="choices" role="radiogroup" aria-label="Cómo quieres recibir tu pedido">
+              <label class="choice">
+                <input type="radio" name="entrega" value="tienda" checked>
+                <span class="choice__body">
+                  <span class="choice__title">Recojo en tienda <b>Gratis</b></span>
+                  <span class="choice__text" id="coTiendaText"></span>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="entrega" value="shalom">
+                <span class="choice__body">
+                  <span class="choice__title">Envío por Shalom <b id="coShalomPrice">S/ 20 o S/ 30</b></span>
+                  <span class="choice__text">Lo llevamos a la agencia Shalom que elijas. S/ 20 en Lima y Callao, S/ 30 a provincias.</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="shalom" id="coShalom" hidden>
+              <fieldset class="loc-set">
+                <legend>Destino</legend>
+                <div class="loc" id="coLoc"></div>
+              </fieldset>
+              <label>Agencia Shalom de destino<input name="agencia" placeholder="Ej. Shalom Arequipa, Av. Parra 120" required></label>
+              <div class="form__cols">
+                <label>Nombre de quien recoge<input name="receptor" autocomplete="name" required></label>
+                <label>DNI de quien recoge<input name="dni" inputmode="numeric" maxlength="8" required></label>
+              </div>
+              <label>Celular de contacto<input name="phone" type="tel" inputmode="numeric" maxlength="9" required></label>
+            </div>
+            <p class="form__error" role="alert"></p>
+            <button class="btn btn--primary btn--block" type="submit">Continuar al pago</button>
+          </form>
+
+          <!-- Paso 2: pago -->
+          <form class="form" id="coPago" novalidate hidden>
+            <div class="paytabs" role="tablist" aria-label="Medio de pago">
+              <button type="button" class="paytab active" data-pay="card" role="tab" aria-selected="true">
+                Tarjeta de crédito o débito
+                <span class="brands" aria-hidden="true">
+                  <i class="brand brand--visa">VISA</i><i class="brand brand--mc"><b></b><b></b></i><i class="brand brand--amex">AMEX</i><i class="brand brand--diners">Diners</i>
+                </span>
+              </button>
+              <button type="button" class="paytab" data-pay="yape" role="tab" aria-selected="false">
+                Yape
+                <span class="brands" aria-hidden="true"><i class="brand brand--yape">yape</i></span>
+              </button>
+            </div>
+
+            <div class="paybox" id="payCard">
+              <label>Número de tarjeta
+                <span class="cardnum">
+                  <input name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23">
+                  <i class="brand cardnum__brand" id="cardBrand" hidden></i>
+                </span>
+              </label>
+              <label>Nombre como figura en la tarjeta<input name="cardName" autocomplete="cc-name"></label>
+              <div class="form__cols">
+                <label>Vencimiento<input name="cardExp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5"></label>
+                <label>Código de seguridad<input name="cardCvv" inputmode="numeric" autocomplete="cc-csc" placeholder="CVV" maxlength="4"></label>
+              </div>
+              <p class="hint">No guardamos los datos de tu tarjeta.</p>
+              <p class="demo-note" data-demo>Prueba con la tarjeta 4111 1111 1111 1111, cualquier fecha futura y CVV 123. No se cobra nada.</p>
+            </div>
+
+            <div class="paybox" id="payYape" hidden>
+              <ol class="yape-steps">
+                <li>Abre Yape en tu celular.</li>
+                <li>En el menú, toca <b>Código de aprobación</b>.</li>
+                <li>Escribe aquí tu celular y el código de 6 dígitos.</li>
+              </ol>
+              <div class="form__cols">
+                <label>Celular con Yape<input name="yapePhone" type="tel" inputmode="numeric" maxlength="9" placeholder="9XXXXXXXX"></label>
+                <label>Código de aprobación<input name="yapeCode" inputmode="numeric" maxlength="6" placeholder="000000"></label>
+              </div>
+              <p class="demo-note" data-demo>Prueba con cualquier celular que empiece en 9 y cualquier código de 6 dígitos.</p>
+            </div>
+
+            <p class="form__error" role="alert"></p>
+            <button class="btn btn--primary btn--block" type="submit" id="payBtn">Pagar</button>
+            <button class="link-btn" type="button" id="coBack">Volver a la entrega</button>
+          </form>
+
+          <!-- Paso 3: confirmación -->
+          <div class="done" id="coDone" hidden></div>
+        </div>
+
+        <aside class="summary" aria-label="Resumen del pedido">
+          <h3>Tu pedido</h3>
+          <div id="coItems"></div>
+          <dl class="summary__totals">
+            <div><dt>Subtotal</dt><dd id="coSubtotal"></dd></div>
+            <div><dt>Envío</dt><dd id="coShipping"></dd></div>
+            <div class="summary__total"><dt>Total</dt><dd id="coTotal"></dd></div>
+          </dl>
+        </aside>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/config.js"></script>
+  <script src="js/ubigeo.js"></script>
   <script src="js/products.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/cuenta.js"></script>
+  <script src="js/checkout.js"></script>
 </body>
 </html>
