@@ -1,5 +1,5 @@
 # Ale Stylos
-
+**Estado:** en desarrollo. **Demo:** https://andriycolonia.github.io/Ale-Stylos/
 Tienda online de Ale Stylos, boutique de moda femenina en Lima, Perú.
 
 Es un sitio estático (HTML, CSS y JavaScript, sin instalación). Para verlo, abre `index.html` con la extensión **Live Server** de VS Code.
@@ -16,7 +16,7 @@ Es un sitio estático (HTML, CSS y JavaScript, sin instalación). Para verlo, ab
 
 ## Versión de prueba
 
-Por ahora todo se guarda en el navegador y el pago se simula. Antes de vender de verdad hacen falta un backend (Java con Spring Boot) y una pasarela de pago peruana. Ver `docs/CONTEXTO_PROYECTO.md`.
+Por ahora todo se guarda en el navegador y el pago se simula. Antes de vender de verdad hacen falta un backend (Java con Spring Boot) y una pasarela de pago peruana.
 
 ## Archivos
 
